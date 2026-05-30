@@ -2,7 +2,7 @@
 
 if [ $# -lt 2 ]
 then
-    echo "specify 2 arguments at least: filesdir and searchstr"
+    echo "specify 2 arguments at least: filesdir and searchstr" >&2
     exit 1
 fi
 
@@ -11,11 +11,11 @@ searchstr=$2
 X=0
 Y=0
 
-findout=$(find "$HOME" -type d -path "*$filesdir" 2>/dev/null)
+findout=$(find / -type d -path "*$filesdir" 2>/dev/null)
 
 if [ -z "$findout" ]
 then
-    echo "directory not found"
+    echo "directory not found" >&2
     exit 1
 fi
 
